@@ -3,6 +3,7 @@ package com.dev.moviesapi;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,17 +13,34 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "movies")
 public class Movie {
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String title;
+
+    @Column(nullable = false)
     private String director;
+
+    @Column(nullable = false)
     private String genre;
+
+    @Column(nullable = false)
     private Integer releaseYear;
+
+    @Column(precision = 3, scale = 1)
     private BigDecimal rating;
 
     public Movie() {
+    }
+
+    public Movie(String title, String director, String genre, Integer releaseYear, BigDecimal rating) {
+        this.title = title;
+        this.director = director;
+        this.genre = genre;
+        this.releaseYear = releaseYear;
+        this.rating = rating;
     }
 
     public Long getId() {
